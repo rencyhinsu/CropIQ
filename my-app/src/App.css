@@ -1,0 +1,668 @@
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+    url("./assets/agri1.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #333;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.app {
+  padding-top: 70px; /* adjust to match navbar height */
+}
+
+.logo {
+  cursor: pointer;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #2e7d32;
+  color: white;
+  font-weight: 600;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: #1b5e20;
+}
+
+.hero h1 span {
+  color: #4caf50;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.hero-buttons {
+  margin: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.stats div {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form {
+  max-width: 800px;
+  margin: 50px auto;
+  background: #ffffffcc; /* slight transparency for background */
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  backdrop-filter: blur(6px); /* glass effect */
+}
+
+.form h2 {
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+  color: #1b5e20;
+}
+
+.form h2 span {
+  color: #4caf50;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.form input,
+.form select,
+.form textarea {
+  padding: 14px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border 0.3s, box-shadow 0.3s;
+  background: #fafafa;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 6px rgba(76,175,80,0.3);
+  outline: none;
+  background: white;
+}
+
+.form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form button.primary {
+  background: #2e7d32;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.form button.primary:hover {
+  background: #256428;
+  transform: translateY(-2px);
+}
+
+/* Two-column layout on larger screens */
+@media (min-width: 700px) {
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 25px;
+  }
+  .form textarea {
+    grid-column: 1 / span 2;
+  }
+  .form button {
+    grid-column: 1 / span 2;
+  }
+}
+
+.result {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.tag {
+  background: #c8e6c9;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+.auth {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #1b5e20;
+}
+
+.auth form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border 0.3s ease;
+}
+
+.auth input:focus {
+  border-color: #4caf50;
+  outline: none;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.2);
+}
+
+.auth button.primary {
+  background: #2e7d32;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth button.primary:hover {
+  background: #256428;
+}
+
+.auth p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.auth p span {
+  color: #2e7d32;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.auth p span:hover {
+  text-decoration: underline;
+}
+/* Semi-transparent container for AI results */
+.result-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.85); /* semi-transparent white */
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px); /* glass effect */
+  text-align: center;
+}
+
+.result-container h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #1b5e20;
+}
+
+.result-container .card {
+  background: #c3e3c8;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  text-align: left;
+}
+/* Structured layout inside recommendation card */
+.card h3 {
+  font-size: 1.5rem;
+  color: #1b5e20;
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card .tag {
+  background: #2e7d32;
+  color: rgb(185, 235, 192);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+
+.confidence {
+  font-weight: 600;
+  color: #2e7d32;
+  margin: 10px 0 20px 0;
+}
+
+/* Details grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.details-grid div {
+  background: #b6e5ac;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.details-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Info sections */
+.info-section {
+  margin: 20px 0;
+}
+
+.info-section h4 {
+  margin-bottom: 8px;
+  color: #1b5e20;
+  font-size: 1.1rem;
+}
+
+.info-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.info-section ul li {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+/* Risks section red */
+.risks h4 {
+  color: #c62828;
+}
+
+.risks ul li::marker {
+  color: #c62828;
+}
+
+/* Market price highlight */
+.market-price {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2e7d32;
+  text-align: center;
+  background: #acdfb0;
+  padding: 12px;
+  border-radius: 10px;
+}
+/* Confidence text */
+.confidence {
+  font-weight: 600;
+  color: #2e7d32;
+  margin: 10px 0 20px 0;
+}
+
+/* Details list (like second screenshot) */
+.details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.details-list li {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.details-list strong {
+  color: #1b5e20;
+}
+
+/* Info sections */
+.info-section {
+  margin: 15px 0;
+  font-size: 0.95rem;
+}
+
+.risks strong {
+  color: #c62828;
+}
+
+/* Market price */
+.market-price {
+  margin-top: 15px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #2e7d32;
+}
+/* Navbar search */
+.nav-search input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  width: 180px;
+  transition: 0.3s;
+}
+
+.nav-search input:focus {
+  border-color: #4caf50;
+  outline: none;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+/* Navbar right side actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Camera button */
+.camera-btn {
+  background: #2e7d32;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.camera-btn:hover {
+  background: #256428;
+}
+/* Quick preview dropdown for crop search */
+.search-dropdown {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-height: 200px;
+  overflow-y: auto;
+  position: absolute;
+  top: 38px; /* below input */
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Each crop item */
+.search-item {
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-item:last-child {
+  border-bottom: none;
+}
+
+.search-item:hover {
+  background: #f0fdf4; /* light green hover */
+}
+
+/* Crop icon and name */
+.search-item span:first-child {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1b5e20;
+}
+
+/* Quick info (yield, growth, price) */
+.search-item span:last-child {
+  font-size: 0.85rem;
+  color: #2e7d32;
+}
+
+/* Scrollbar styling */
+.search-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-dropdown::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.search-dropdown::-webkit-scrollbar-thumb {
+  background: #2e7d32;
+  border-radius: 6px;
+}
+
+.search-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #256428;
+}
+.connect-farmers {
+  max-width: 800px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.85); /* semi-transparent glass effect */
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px); /* glass effect */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.connect-farmers h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #1b5e20;
+  margin-bottom: 20px;
+}
+
+.connect-farmers h2 span {
+  color: #4caf50;
+}
+
+/* Form inside Connect Farmers */
+.connect-farmers form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.connect-farmers form input,
+.connect-farmers form select {
+  padding: 14px 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: border 0.3s, box-shadow 0.3s;
+  background: #fafafa;
+}
+
+.connect-farmers form input:focus,
+.connect-farmers form select:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+  outline: none;
+  background: white;
+}
+
+.connect-farmers form button.primary {
+  background: #2e7d32;
+  color: rgb(255, 255, 255);
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.connect-farmers form button.primary:hover {
+  background: #256428;
+  transform: translateY(-2px);
+}
+
+/* Equipment listing as glass cards */
+.equipment-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.equipment-card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equipment-card h4 {
+  color: #1b5e20;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.equipment-card p {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 3px 0;
+}
+.lang-switcher {
+  display: flex;
+  gap: 12px;
+  justify-content:center; /* center it instead of right corner */
+  margin: 20px auto;
+}
+
+.lang-switcher button {
+  display: flex;
+  align-items: right;
+  gap: 8px; /* space between flag and text */
+  padding: 9px 18px;
+  border: 2px solid #2e7d32;
+  border-radius: 30px; /* pill shape */
+  background: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+}
+
+.lang-switcher button img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  
+}
+
+.lang-switcher button:hover {
+  background: #e8f5e9; /* light green */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+
+}
+
+.lang-switcher button.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #256428;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  
+}
